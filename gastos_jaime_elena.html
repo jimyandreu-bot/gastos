@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gastos Jaime & Elena</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.18);
+    --text: #1a1916;
+    --text2: #6b6860;
+    --text3: #a8a49e;
+    --accent-j: #2563c4;
+    --accent-j-bg: #e8f0fd;
+    --accent-j-text: #1a45a0;
+    --accent-e: #b45309;
+    --accent-e-bg: #fef3e2;
+    --accent-e-text: #92400e;
+    --success: #166534;
+    --success-bg: #dcfce7;
+    --warn: #92400e;
+    --warn-bg: #fef3c7;
+    --danger: #991b1b;
+    --danger-bg: #fee2e2;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .app-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+
+  .avatars {
+    display: flex;
+    gap: 6px;
+  }
+
+  .av {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .av-j { background: var(--accent-j-bg); color: var(--accent-j-text); }
+  .av-e { background: var(--accent-e-bg); color: var(--accent-e-text); }
+
+  nav {
+    display: flex;
+    gap: 0;
+  }
+
+  nav button {
+    flex: 1;
+    padding: 10px 4px;
+    border: none;
+    background: transparent;
+    color: var(--text3);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  nav button.active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+  }
+
+  .page { display: none; padding: 16px; }
+  .page.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  label {
+    font-size: 13px;
+    color: var(--text2);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: var(--surface);
+    color: var(--text);
+    margin-bottom: 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input:focus, select:focus { border-color: var(--accent-j); }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6860' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .split-toggle { display: flex; gap: 8px; margin-bottom: 14px; }
+  .split-toggle button {
+    flex: 1; padding: 9px; border-radius: var(--radius);
+    border: 1px solid var(--border-strong); background: transparent;
+    color: var(--text2); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; transition: all 0.15s;
+  }
+  .split-toggle button.active { background: var(--accent-j-bg); color: var(--accent-j-text); border-color: var(--accent-j); }
+
+  .split-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .btn-primary {
+    width: 100%; padding: 12px; background: var(--text); color: #fff;
+    border: none; border-radius: var(--radius); font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 4px;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-primary:active { opacity: 0.7; }
+
+  .cat-hint {
+    display: none; font-size: 12px; color: var(--success);
+    margin-top: -10px; margin-bottom: 12px; padding: 6px 10px;
+    background: var(--success-bg); border-radius: var(--radius);
+  }
+  .cat-hint.show { display: block; }
+  select.detected { border-color: #16a34a; }
+
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .metric {
+    background: var(--surface2); border-radius: var(--radius);
+    padding: 12px 10px;
+  }
+  .metric .lbl { font-size: 11px; color: var(--text3); margin-bottom: 4px; line-height: 1.3; }
+  .metric .val { font-size: 18px; font-weight: 600; color: var(--text); font-family: 'DM Mono', monospace; }
+
+  .balance-banner {
+    border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px;
+  }
+  .balance-banner.ok { background: var(--success-bg); border: 1px solid #bbf7d0; }
+  .balance-banner.warn { background: var(--warn-bg); border: 1px solid #fde68a; }
+  .balance-banner .b-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .balance-banner.ok .b-title { color: var(--success); }
+  .balance-banner.warn .b-title { color: var(--warn); }
+  .balance-banner .b-sub { font-size: 13px; }
+  .balance-banner.ok .b-sub { color: #166534; }
+  .balance-banner.warn .b-sub { color: var(--warn); }
+
+  .filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .filter-row > div { flex: 1; min-width: 110px; }
+  .filter-row label { margin-bottom: 4px; }
+  .filter-row input, .filter-row select { margin-bottom: 0; }
+
+  .expense-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 0; border-bottom: 1px solid var(--border);
+  }
+  .expense-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-left { flex: 1; min-width: 0; }
+  .exp-desc { font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .exp-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .exp-right { text-align: right; flex-shrink: 0; }
+  .exp-total { font-size: 14px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--text); }
+  .exp-split { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    padding: 2px 7px; border-radius: 99px;
+    background: var(--surface2); color: var(--text2);
+    margin-left: 5px; vertical-align: middle;
+  }
+
+  .del-btn {
+    background: none; border: none; color: var(--text3);
+    cursor: pointer; font-size: 18px; padding: 4px; flex-shrink: 0;
+    line-height: 1; border-radius: 6px;
+    transition: background 0.1s, color 0.1s;
+  }
+  .del-btn:hover { background: var(--danger-bg); color: var(--danger); }
+
+  .empty { text-align: center; padding: 32px 0; color: var(--text3); font-size: 14px; }
+
+  .period-filter { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .period-filter button {
+    font-size: 13px; padding: 6px 14px; border-radius: 99px;
+    border: 1px solid var(--border-strong); background: transparent;
+    color: var(--text2); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .period-filter button.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .cat-block {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; margin-bottom: 10px;
+  }
+  .cat-block-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cat-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .btn-del-cat {
+    font-size: 12px; padding: 4px 10px; border-radius: var(--radius);
+    border: 1px solid #fca5a5; background: transparent; color: var(--danger);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.1s;
+  }
+  .btn-del-cat:hover { background: var(--danger-bg); }
+
+  .kw-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; min-height: 22px; }
+  .kw-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; padding: 3px 8px; border-radius: 99px;
+    background: var(--surface2); color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .kw-tag button {
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 11px; padding: 0; line-height: 1;
+  }
+  .kw-tag button:hover { color: var(--danger); }
+
+  .add-kw-row { display: flex; gap: 6px; }
+  .add-kw-row input { margin-bottom: 0; flex: 1; font-size: 13px; padding: 7px 10px; }
+  .btn-add-kw {
+    flex-shrink: 0; padding: 7px 14px; border-radius: var(--radius);
+    border: 1px solid var(--border-strong); background: transparent;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 500; cursor: pointer; white-space: nowrap;
+    transition: background 0.1s;
+  }
+  .btn-add-kw:hover { background: var(--surface2); }
+
+  .new-cat-section {
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .new-cat-row { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; }
+  .new-cat-row input { margin-bottom: 0; flex: 1; }
+  .btn-create-cat {
+    flex-shrink: 0; padding: 10px 16px; border-radius: var(--radius);
+    border: none; background: var(--text); color: #fff;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 600; cursor: pointer; white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  .btn-create-cat:hover { opacity: 0.8; }
+
+  .av-inline {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    font-size: 10px; font-weight: 600; margin-right: 3px; vertical-align: middle;
+  }
+
+  .summary-cat-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+  }
+  .summary-cat-row:last-child { border-bottom: none; }
+  .summary-cat-bar-wrap { height: 3px; background: var(--surface2); border-radius: 99px; margin-top: 4px; }
+  .summary-cat-bar { height: 3px; background: var(--text); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <span class="app-title">Gastos Jaime & Elena</span>
+    <div class="avatars">
+      <div class="av av-j">J</div>
+      <div class="av av-e">E</div>
+    </div>
+  </div>
+  <nav>
+    <button class="active" onclick="showPage('add',this)">+ Añadir</button>
+    <button onclick="showPage('list',this)">Gastos</button>
+    <button onclick="showPage('balance',this)">Balance</button>
+    <button onclick="showPage('summary',this)">Resumen</button>
+    <button onclick="showPage('keywords',this)">Categorías</button>
+  </nav>
+</header>
+
+<!-- AÑADIR -->
+<div id="page-add" class="page active">
+  <div class="card">
+    <p class="card-title">Nuevo gasto</p>
+    <label>Descripción</label>
+    <input type="text" id="desc" placeholder="Ej: Compra día, gasolina, netflix..." oninput="autoDetectCategory()">
+    <div id="cat-hint" class="cat-hint"></div>
+    <div class="row">
+      <div>
+        <label>Importe total (€)</label>
+        <input type="number" id="amount" placeholder="0.00" step="0.01" min="0">
+      </div>
+      <div>
+        <label>Categoría</label>
+        <select id="cat"></select>
+      </div>
+    </div>
+    <div>
+      <label>¿Quién pagó?</label>
+      <select id="payer">
+        <option value="jaime">Jaime</option>
+        <option value="elena">Elena</option>
+      </select>
+    </div>
+    <label>División del gasto</label>
+    <div class="split-toggle">
+      <button class="active" id="btn-equal" onclick="setSplit('equal')">50% / 50%</button>
+      <button id="btn-custom" onclick="setSplit('custom')">Personalizado</button>
+    </div>
+    <div id="custom-split" style="display:none">
+      <div class="split-fields">
+        <div>
+          <label><span class="av-inline av-j">J</span> Parte de Jaime (€)</label>
+          <input type="number" id="jaime-part" placeholder="0.00" step="0.01" min="0" oninput="syncElena()">
+        </div>
+        <div>
+          <label><span class="av-inline av-e">E</span> Parte de Elena (€)</label>
+          <input type="number" id="elena-part" placeholder="0.00" step="0.01" min="0" oninput="syncJaime()">
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="addExpense()">Añadir gasto</button>
+  </div>
+</div>
+
+<!-- GASTOS -->
+<div id="page-list" class="page">
+  <div class="card">
+    <p class="card-title">Gastos registrados</p>
+    <div class="filter-row">
+      <div>
+        <label>Vista</label>
+        <select id="view-mode" onchange="renderList()">
+          <option value="all">Todos</option>
+          <option value="day">Por día</option>
+          <option value="month">Mes actual</option>
+          <option value="year">Año actual</option>
+        </select>
+      </div>
+      <div>
+        <label>Categoría</label>
+        <select id="filter-cat" onchange="renderList()">
+          <option value="">Todas</option>
+        </select>
+      </div>
+      <div id="date-filter-wrap" style="display:none">
+        <label>Día concreto</label>
+        <input type="date" id="filter-date" onchange="renderList()">
+      </div>
+    </div>
+    <div id="expenses-list"></div>
+  </div>
+</div>
+
+<!-- BALANCE -->
+<div id="page-balance" class="page">
+  <div id="balance-banner-wrap"></div>
+  <div class="card">
+    <p class="card-title">Lo que corresponde a cada uno</p>
+    <div class="metric-grid">
+      <div class="metric"><div class="lbl"><span class="av-inline av-j">J</span> Jaime</div><div class="val" id="b-jaime">0 €</div></div>
+      <div class="metric"><div class="lbl"><span class="av-inline av-e">E</span> Elena</div><div class="val" id="b-elena">0 €</div></div>
+      <div class="metric"><div class="lbl">Total</div><div class="val" id="b-total">0 €</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <p class="card-title">Lo que ha pagado cada uno</p>
+    <div class="metric-grid">
+      <div class="metric"><div class="lbl"><span class="av-inline av-j">J</span> Pagado</div><div class="val" id="p-jaime">0 €</div></div>
+      <div class="metric"><div class="lbl"><span class="av-inline av-e">E</span> Pagado</div><div class="val" id="p-elena">0 €</div></div>
+      <div class="metric"><div class="lbl">Diferencia</div><div class="val" id="p-diff">0 €</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMEN -->
+<div id="page-summary" class="page">
+  <div class="card">
+    <div class="period-filter">
+      <button class="active" onclick="setSummaryPeriod('month',this)">Este mes</button>
+      <button onclick="setSummaryPeriod('year',this)">Este año</button>
+      <button onclick="setSummaryPeriod('all',this)">Todo</button>
+    </div>
+    <div class="metric-grid">
+      <div class="metric"><div class="lbl">Total</div><div class="val" id="s-total">0 €</div></div>
+      <div class="metric"><div class="lbl">Nº gastos</div><div class="val" id="s-count">0</div></div>
+      <div class="metric"><div class="lbl">Media</div><div class="val" id="s-avg">0 €</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <p class="card-title">Por categoría</p>
+    <div id="summary-cats"></div>
+  </div>
+</div>
+
+<!-- CATEGORÍAS -->
+<div id="page-keywords" class="page">
+  <div class="card">
+    <p class="card-title">Categorías y palabras clave</p>
+    <p style="font-size:13px;color:#6b6860;margin-bottom:14px">Al escribir la descripción de un gasto, la categoría se detecta automáticamente si contiene alguna de estas palabras.</p>
+    <div id="cat-blocks"></div>
+    <div class="new-cat-section">
+      <p style="font-size:13px;font-weight:600;color:#1a1916">Nueva categoría</p>
+      <div class="new-cat-row">
+        <input type="text" id="new-cat-name" placeholder="Ej: Mascotas, Educación...">
+        <button class="btn-create-cat" onclick="addCategory()">Crear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_KEYWORDS = {
+  'Alimentación': ['compra','supermercado','mercado','frutería','carnicería','panadería','mercadona','lidl','dia','aldi','eroski','consum','verdura','fruta','comida','cena','restaurante','bar','cafetería','pizza','kebab'],
+  'Hogar': ['ikea','mueble','bricolaje','leroy','ferretería','limpieza','detergente','hogar','decoración','bombilla','electrodoméstico','lavadora','nevera','sofá','alfombra'],
+  'Suministros': ['luz','electricidad','agua','gas','internet','teléfono','móvil','endesa','iberdrola','naturgy','orange','movistar','vodafone','factura','comunidad'],
+  'Transporte': ['gasolina','combustible','repsol','bp','cepsa','gasolinera','parking','peaje','metro','bus','tren','renfe','taxi','uber','cabify','taller','mecánico','itv'],
+  'Ocio': ['netflix','spotify','hbo','disney','prime','cine','teatro','concierto','entrada','viaje','hotel','airbnb','booking','gimnasio','juego','videojuego','suscripción'],
+  'Salud': ['farmacia','medicina','médico','dentista','óptica','gafas','clínica','hospital','fisio','psicólogo','análisis','vitamina','parafarmacia'],
+  'Ropa': ['zara','hm','mango','primark','ropa','zapatos','zapatillas','abrigo','pantalón','camiseta','vestido','bolso','nike','adidas'],
+  'Otros': ['regalo','cumpleaños','peluquería','mascotas','veterinario','donación','banco','comisión','notaría']
+};
+
+let keywords = JSON.parse(localStorage.getItem('kw_je') || JSON.stringify(DEFAULT_KEYWORDS));
+let expenses = JSON.parse(localStorage.getItem('gastos_je') || '[]');
+let splitMode = 'equal';
+let summaryPeriod = 'month';
+
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('filter-date').value = today;
+
+function saveKw() { try { localStorage.setItem('kw_je', JSON.stringify(keywords)); } catch(e){} }
+function saveExp() { try { localStorage.setItem('gastos_je', JSON.stringify(expenses)); } catch(e){} }
+function getCats() { return Object.keys(keywords); }
+
+function populateCatSelects() {
+  const cats = getCats();
+  const catSel = document.getElementById('cat');
+  const prev = catSel.value;
+  catSel.innerHTML = cats.map(c => `<option>${c}</option>`).join('');
+  if (cats.includes(prev)) catSel.value = prev;
+  const fSel = document.getElementById('filter-cat');
+  const prevF = fSel.value;
+  fSel.innerHTML = '<option value="">Todas</option>' + cats.map(c => `<option>${c}</option>`).join('');
+  if (cats.includes(prevF)) fSel.value = prevF;
+}
+
+function normalizar(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+function autoDetectCategory() {
+  const desc = normalizar(document.getElementById('desc').value);
+  const catSel = document.getElementById('cat');
+  const hint = document.getElementById('cat-hint');
+  if (!desc.trim()) { hint.classList.remove('show'); catSel.classList.remove('detected'); return; }
+  for (const [cat, words] of Object.entries(keywords)) {
+    for (const word of words) {
+      if (desc.includes(normalizar(word))) {
+        catSel.value = cat;
+        catSel.classList.add('detected');
+        hint.textContent = 'Categoría detectada: ' + cat + ' (por "' + word + '")';
+        hint.classList.add('show');
+        return;
+      }
+    }
+  }
+  hint.classList.remove('show');
+  catSel.classList.remove('detected');
+}
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'list') { populateCatSelects(); renderList(); }
+  if (id === 'balance') renderBalance();
+  if (id === 'summary') renderSummary();
+  if (id === 'keywords') renderCatBlocks();
+}
+
+function setSplit(mode) {
+  splitMode = mode;
+  document.getElementById('btn-equal').classList.toggle('active', mode === 'equal');
+  document.getElementById('btn-custom').classList.toggle('active', mode === 'custom');
+  document.getElementById('custom-split').style.display = mode === 'custom' ? 'block' : 'none';
+}
+
+function syncElena() {
+  const t = parseFloat(document.getElementById('amount').value) || 0;
+  const j = parseFloat(document.getElementById('jaime-part').value) || 0;
+  document.getElementById('elena-part').value = Math.max(0, t - j).toFixed(2);
+}
+function syncJaime() {
+  const t = parseFloat(document.getElementById('amount').value) || 0;
+  const e = parseFloat(document.getElementById('elena-part').value) || 0;
+  document.getElementById('jaime-part').value = Math.max(0, t - e).toFixed(2);
+}
+
+function addExpense() {
+  const desc = document.getElementById('desc').value.trim();
+  const amount = parseFloat(document.getElementById('amount').value);
+  const cat = document.getElementById('cat').value;
+  const payer = document.getElementById('payer').value;
+  const date = new Date().toISOString().split('T')[0];
+  if (!desc || !amount || amount <= 0) { alert('Rellena la descripción y el importe.'); return; }
+  let jaimePart, elenaPart;
+  if (splitMode === 'equal') { jaimePart = amount / 2; elenaPart = amount / 2; }
+  else {
+    jaimePart = parseFloat(document.getElementById('jaime-part').value) || 0;
+    elenaPart = parseFloat(document.getElementById('elena-part').value) || 0;
+    if (Math.abs(jaimePart + elenaPart - amount) > 0.02) { alert('Las partes no suman el total.'); return; }
+  }
+  expenses.push({ id: Date.now(), desc, amount, cat, payer, date, jaimePart, elenaPart });
+  saveExp();
+  document.getElementById('desc').value = '';
+  document.getElementById('amount').value = '';
+  document.getElementById('jaime-part').value = '';
+  document.getElementById('elena-part').value = '';
+  document.getElementById('cat-hint').classList.remove('show');
+  document.getElementById('cat').classList.remove('detected');
+  setSplit('equal');
+  alert('¡Gasto añadido!');
+}
+
+function deleteExpense(id) {
+  if (!confirm('¿Eliminar este gasto?')) return;
+  expenses = expenses.filter(e => e.id !== id);
+  saveExp(); renderList();
+}
+
+function fmt(n) { return parseFloat(n).toFixed(2) + ' €'; }
+
+function renderList() {
+  const mode = document.getElementById('view-mode').value;
+  const catFilter = document.getElementById('filter-cat').value;
+  const dateFilter = document.getElementById('filter-date').value;
+  document.getElementById('date-filter-wrap').style.display = mode === 'day' ? 'block' : 'none';
+  let f = expenses.slice();
+  if (catFilter) f = f.filter(e => e.cat === catFilter);
+  const now = new Date();
+  if (mode === 'day') f = f.filter(e => e.date === dateFilter);
+  else if (mode === 'month') f = f.filter(e => { const d = new Date(e.date); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); });
+  else if (mode === 'year') f = f.filter(e => new Date(e.date).getFullYear()===now.getFullYear());
+  f.sort((a,b) => b.date.localeCompare(a.date));
+  const el = document.getElementById('expenses-list');
+  if (!f.length) { el.innerHTML = '<div class="empty">No hay gastos para este período</div>'; return; }
+  el.innerHTML = f.map(e => {
+    const pn = e.payer==='jaime'?'Jaime':'Elena';
+    const ac = e.payer==='jaime'?'av-j':'av-e';
+    const al = e.payer==='jaime'?'J':'E';
+    return `<div class="expense-item">
+      <div class="exp-left">
+        <div class="exp-desc">${e.desc}<span class="badge">${e.cat}</span></div>
+        <div class="exp-meta">${e.date} · <span class="av-inline ${ac}">${al}</span> Pagó ${pn}</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-total">${fmt(e.amount)}</div>
+        <div class="exp-split">J: ${fmt(e.jaimePart)} · E: ${fmt(e.elenaPart)}</div>
+      </div>
+      <button class="del-btn" onclick="deleteExpense(${e.id})">×</button>
+    </div>`;
+  }).join('');
+}
+
+function renderBalance() {
+  let tJ=0,tE=0,pJ=0,pE=0;
+  expenses.forEach(e => { tJ+=e.jaimePart; tE+=e.elenaPart; if(e.payer==='jaime') pJ+=e.amount; else pE+=e.amount; });
+  document.getElementById('b-jaime').textContent = fmt(tJ);
+  document.getElementById('b-elena').textContent = fmt(tE);
+  document.getElementById('b-total').textContent = fmt(tJ+tE);
+  document.getElementById('p-jaime').textContent = fmt(pJ);
+  document.getElementById('p-elena').textContent = fmt(pE);
+  document.getElementById('p-diff').textContent = fmt(Math.abs(pJ-tJ));
+  const diff = pJ - tJ;
+  const wrap = document.getElementById('balance-banner-wrap');
+  if (Math.abs(diff) < 0.01) {
+    wrap.innerHTML = `<div class="balance-banner ok"><div class="b-title">¡Jaime y Elena están al día!</div><div class="b-sub">Ninguno debe nada al otro.</div></div>`;
+  } else if (diff > 0) {
+    wrap.innerHTML = `<div class="balance-banner warn"><div class="b-title">Elena le debe a Jaime ${fmt(diff)}</div><div class="b-sub">Jaime ha pagado más de lo que le corresponde.</div></div>`;
+  } else {
+    wrap.innerHTML = `<div class="balance-banner warn"><div class="b-title">Jaime le debe a Elena ${fmt(-diff)}</div><div class="b-sub">Elena ha pagado más de lo que le corresponde.</div></div>`;
+  }
+}
+
+function setSummaryPeriod(p, btn) {
+  summaryPeriod = p;
+  document.querySelectorAll('.period-filter button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSummary();
+}
+
+function renderSummary() {
+  const now = new Date();
+  let f = expenses.slice();
+  if (summaryPeriod==='month') f = f.filter(e => { const d=new Date(e.date); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); });
+  else if (summaryPeriod==='year') f = f.filter(e => new Date(e.date).getFullYear()===now.getFullYear());
+  const total = f.reduce((s,e)=>s+e.amount,0);
+  const count = f.length;
+  document.getElementById('s-total').textContent = fmt(total);
+  document.getElementById('s-count').textContent = count;
+  document.getElementById('s-avg').textContent = count ? fmt(total/count) : '0 €';
+  const cats = {};
+  f.forEach(e => { cats[e.cat]=(cats[e.cat]||0)+e.amount; });
+  const sorted = Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const el = document.getElementById('summary-cats');
+  if (!sorted.length) { el.innerHTML='<div class="empty">Sin datos para este período</div>'; return; }
+  el.innerHTML = sorted.map(([cat,val]) => {
+    const pct = total>0?Math.round(val/total*100):0;
+    return `<div class="summary-cat-row">
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:14px;font-weight:500">${cat}</span>
+          <span style="font-size:13px;color:#6b6860;font-family:'DM Mono',monospace">${fmt(val)} <span style="font-size:11px">(${pct}%)</span></span>
+        </div>
+        <div class="summary-cat-bar-wrap"><div class="summary-cat-bar" style="width:${pct}%"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCatBlocks() {
+  const el = document.getElementById('cat-blocks');
+  el.innerHTML = Object.entries(keywords).map(([cat, words]) => `
+    <div class="cat-block">
+      <div class="cat-block-header">
+        <span class="cat-name">${cat}</span>
+        <button class="btn-del-cat" onclick="deleteCategory('${cat}')">Eliminar</button>
+      </div>
+      <div class="kw-tags">
+        ${words.map(w => `<span class="kw-tag">${w}<button onclick="deleteKeyword('${cat}','${w}')" title="Eliminar">✕</button></span>`).join('')}
+        ${words.length===0 ? '<span style="font-size:12px;color:#a8a49e">Sin palabras clave aún</span>' : ''}
+      </div>
+      <div class="add-kw-row">
+        <input type="text" id="kw-input-${cat}" placeholder="Nueva palabra clave..." onkeydown="if(event.key==='Enter') addKeywordTo('${cat}')">
+        <button class="btn-add-kw" onclick="addKeywordTo('${cat}')">Añadir</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addKeywordTo(cat) {
+  const input = document.getElementById('kw-input-' + cat);
+  const word = input.value.trim().toLowerCase();
+  if (!word) return;
+  if (!keywords[cat]) keywords[cat] = [];
+  if (keywords[cat].includes(word)) { alert('Esa palabra ya existe.'); return; }
+  keywords[cat].push(word);
+  saveKw(); input.value = ''; renderCatBlocks(); populateCatSelects();
+}
+
+function deleteKeyword(cat, word) {
+  if (!confirm('¿Eliminar "' + word + '" de ' + cat + '?')) return;
+  keywords[cat] = keywords[cat].filter(w => w !== word);
+  saveKw(); renderCatBlocks();
+}
+
+function deleteCategory(cat) {
+  const hasExp = expenses.some(e => e.cat === cat);
+  const msg = hasExp
+    ? '¿Eliminar la categoría "' + cat + '"? Los gastos ya registrados la mantendrán, pero no podrás seleccionarla para nuevos gastos.'
+    : '¿Eliminar la categoría "' + cat + '"?';
+  if (!confirm(msg)) return;
+  delete keywords[cat];
+  saveKw(); renderCatBlocks(); populateCatSelects();
+}
+
+function addCategory() {
+  const name = document.getElementById('new-cat-name').value.trim();
+  if (!name) { alert('Escribe un nombre para la categoría.'); return; }
+  if (keywords[name]) { alert('Esa categoría ya existe.'); return; }
+  keywords[name] = [];
+  saveKw();
+  document.getElementById('new-cat-name').value = '';
+  renderCatBlocks(); populateCatSelects();
+}
+
+populateCatSelects();
+</script>
+</body>
+</html>
